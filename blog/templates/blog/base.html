@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مدونة المطور - {% block title %}{% endblock %}</title>
+    
+    <!-- إضافة خط كفيل بجعل المظهر العربي احترافيًا -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- المتغيرات والتنسيق العام --- */
+        :root {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* حجب فواصل الـ hr القديمة للحفاظ على نظافة التصميم الجديد */
+        hr {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 1.5rem 0;
+        }
+
+        /* --- الهيدر والتنقل --- */
+        header {
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        header h2 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        nav {
+            font-size: 1rem;
+            color: var(--border); /* لتلوين الفواصل الـ | بشكل خفيف */
+        }
+
+        nav a, a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        /* --- الحاوية الرئيسية --- */
+        main {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            min-height: 70vh;
+        }
+
+        main > h3, main > h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        /* --- المقالات (Post Card) --- */
+        .post {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .post h2, .post h3, .post h3 a {
+            font-size: 1.4rem;
+            color: #0f172a !important; /* لضمان تخطي التنسيق المباشر بالـ HTML */
+            margin-bottom: 0.5rem;
+        }
+
+        .post small {
+            display: block;
+            color: var(--text-muted) !important;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .post p {
+            font-size: 1.05rem;
+            color: #334155;
+            text-align: justify;
+        }
+
+        #no_posts {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            padding: 3rem 0;
+        }
+
+        /* --- استمارات المدونة (Forms) --- */
+        form {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        form input[type="text"], 
+        form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border) !important; /* لتخطي الستيل القديم المدمج */
+            border-radius: 6px !important;
+            background-color: #f8fafc;
+            font-size: 1rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            margin-bottom: 1.25rem;
+        }
+
+        form input[type="text"]:focus, 
+        form textarea:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+
+        form button[type="submit"] {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: auto;
+            display: inline-block;
+        }
+
+        form button[type="submit"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* الروابط المساعدة أسفل الصفحات */
+        main > a {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* --- الفوتر --- */
+        footer {
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 1.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>💻 منصة التدوين الاحترافية</h2>
+        <nav>
+    <a href="{% url 'blog:blog-home' %}">الرئيسية</a> |
+    <a href="{% url 'blog:post-new' %}">مقال جديد</a> |
+</nav>
+    </header>
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+    <footer>جميع الحقوق محفوظة © 2026 | مسار الباكيند الصارم</footer>
+</body>
+</html>

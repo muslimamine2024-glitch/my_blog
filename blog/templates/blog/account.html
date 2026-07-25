@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{page_title}}{% endblock %}
+
+{% block content %}
+<h3>{{page_title}}</h3>
+<hr>
+  <h4>اسم المستخدم:</h4>  <h4>{{ user }}</h4>
+  <h4>منشوراته: </h4>
+{% for post in posts %}
+<article class="post">
+    <a href="{% url 'blog:post-detail' pk=post.pk %}">
+        <h3>{{ post.title }}</h3>
+    </a>
+
+    <small>نشر في: {{ post.date|date:"Y-m-d H:i"}}</small>
+    <p>{{post.content}}</p>
+    {% if post.pic %}
+    <img src="{{ post.pic.url }}" alt="{{ post.title }}"
+        style="max-width: 100%; height: auto; margin-bottom: 15px; border-radius: 8px;">
+    {% endif %}
+</article>
+{% empty %}
+<p id="no_posts">لا توجد منشورات الأن!</p>
+{% endfor %}
+{% endblock %}

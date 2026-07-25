@@ -1,0 +1,20 @@
+{% extends 'blog/base.html' %}
+
+
+{%block title%}{{post.title}}{%endblock%}
+{%block content%}
+<article class="post">
+    <h3>{{ post.title }}</h3>
+    <h4>{{ post.author }}</h4>
+
+    <small>نشر في: {{ post.date|date:"Y-m-d H:i"}}</small>
+    <hr>
+    <p>{{post.content}}</p>
+    {% if post.pic %}
+    <img src="{{ post.pic.url }}" alt="{{ post.title }}"
+        style="max-width: 100%; height: auto; margin-bottom: 15px; border-radius: 8px;">
+    {% endif %}
+</article>
+<br>
+<a href="{% url 'blog:blog-home' %}">← العودة للرئيسية</a>
+{%endblock%}
